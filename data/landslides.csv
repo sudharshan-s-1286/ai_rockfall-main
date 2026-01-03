@@ -1,0 +1,37 @@
+date,location,landslide_size,trigger,longitude,latitude,fatalities,landslide_type
+2020-01-15,Mine A,Small,Rainfall,72.8777,19.0760,0,Rockfall
+2020-02-20,Mine B,Medium,Earthquake,77.5946,12.9716,2,Landslide
+2020-03-05,Quarry X,Large,Construction,88.3639,22.5726,0,Rockfall
+2020-04-12,Mine C,Small,Rainfall,78.9629,20.5937,1,Debris Flow
+2020-05-22,Quarry Y,Medium,Snowmelt,72.5714,23.0225,0,Rockfall
+2020-06-18,Mine D,Large,Rainfall,85.3240,27.7172,0,Landslide
+2020-07-09,Quarry Z,Medium,Earthquake,90.4125,23.8103,3,Rockfall
+2020-08-30,Mine E,Small,Construction,77.2090,28.6139,0,Mudslide
+2020-09-14,Quarry Q,Large,Rainfall,75.7873,26.9124,0,Rockfall
+2020-10-05,Mine F,Medium,Earthquake,88.2461,27.4712,0,Landslide
+2020-11-20,Quarry R,Small,Volcanic,101.6869,3.1390,0,Rockfall
+2020-12-11,Mine G,Large,Rainfall,103.8198,1.3521,5,Debris Flow
+2021-01-07,Quarry S,Medium,Construction,114.1694,22.3193,0,Rockfall
+2021-02-19,Mine H,Small,Rainfall,121.4737,31.2304,0,Landslide
+2021-03-23,Quarry T,Large,Earthquake,139.6917,35.6895,0,Rockfall
+2021-04-14,Mine I,Medium,Rainfall,-3.7038,40.4168,0,Mudslide
+2021-05-09,Quarry U,Small,Construction,2.3522,48.8566,0,Rockfall
+2021-06-28,Mine J,Large,Rainfall,-0.1278,51.5074,0,Landslide
+2021-07-15,Quarry V,Medium,Earthquake,12.4964,41.9028,1,Rockfall
+2021-08-21,Mine K,Small,Snowmelt,13.4050,52.5200,0,Topple
+2021-09-30,Quarry W,Large,Rainfall,-58.3816,-34.6037,0,Rockfall
+2021-10-18,Mine L,Medium,Construction,-43.1729,-22.9068,0,Landslide
+2021-11-10,Quarry AA,Small,Rainfall,151.2093,-33.8688,0,Rockfall
+2021-12-05,Mine M,Large,Earthquake,144.9631,-37.8136,2,Debris Flow
+2022-01-16,Quarry AB,Medium,Rainfall,72.8777,19.0760,0,Rockfall
+2022-02-22,Mine N,Small,Earthquake,77.5946,12.9716,0,Landslide
+2022-03-12,Quarry AC,Large,Construction,88.3639,22.5726,0,Rockfall
+2022-04-08,Mine O,Medium,Rainfall,78.9629,20.5937,0,Mudslide
+2022-05-25,Quarry AD,Small,Snowmelt,72.5714,23.0225,0,Rockfall
+2022-06-19,Mine P,Large,Rainfall,85.3240,27.7172,4,Landslide
+2022-07-13,Quarry AE,Medium,Earthquake,90.4125,23.8103,0,Rockfall
+2022-08-27,Mine Q,Small,Construction,77.2090,28.6139,0,Mudslide
+2022-09-11,Quarry AF,Large,Rainfall,75.7873,26.9124,0,Rockfall
+2022-10-06,Mine R,Medium,Earthquake,88.2461,27.4712,0,Landslide
+2022-11-17,Quarry AG,Small,Volcanic,101.6869,3.1390,0,Rockfall
+2022-12-09,Mine S,Large,Rainfall,103.8198,1.3521,0,Debris Flow

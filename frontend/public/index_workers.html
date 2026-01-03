@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crack Guard — Risk Monitoring</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #222;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    #canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #detectionCanvas {
+      width: 100%;
+      display: block;
+    }
+
+    #alert-box {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      border: 2px solid var(--error);
+      border-radius: 12px;
+      margin-top: 16px;
+      background: rgba(231, 76, 60, 0.1);
+    }
+
+    #alert-box.visible {
+      display: block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 15px rgba(231, 76, 60, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>Crack Guard AI</h1>
+    <a href="/create_worker.html" id="addWorkerFab" class="fab" title="Add Worker" aria-label="Add Worker">+</a>
+  </header>
+
+  <main class="container">
+
+    <section class="card" id="ai-section">
+      <h2>AI Risk Diagnostics</h2>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="live-tab">Live Detection</button>
+        <button class="tab-btn" data-tab="image-tab">Image Detection</button>
+      </div>
+
+      <div id="live-tab" class="tab-content active">
+        <p class="muted">Real-time crack detection via laptop camera.</p>
+
+        <!-- Camera Control Section -->
+        <div style="margin: 16px 0; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <span id="cameraStatusText" style="font-weight: bold; color: #e74c3c;">📹 Camera Status: OFF</span>
+            <div style="display: flex; gap: 8px;">
+              <button id="cameraOnBtn" class="btn btn-success" style="padding: 8px 16px;">Camera ON</button>
+              <button id="cameraOffBtn" class="btn btn-secondary" style="padding: 8px 16px;" disabled>Camera
+                OFF</button>
+            </div>
+          </div>
+          <p class="small-text muted" style="margin: 0;">⚠️ Turn on the camera before starting live analysis.</p>
+        </div>
+
+        <button id="liveAnalyzeBtn" class="btn btn-danger" style="width:100%; margin: 10px 0;">START LIVE
+          ANALYSIS</button>
+      </div>
+
+      <div id="image-tab" class="tab-content">
+        <p class="muted">Upload site images for deep diagnostic analysis.</p>
+        <div class="form-group">
+          <input type="file" id="aiImageInput" accept="image/*">
+          <button id="analyzeBtn" class="btn btn-yellow" style="margin-top:8px;">UPLOAD & ANALYZE</button>
+        </div>
+      </div>
+
+      <div id="results-display" style="margin-top:20px;">
+        <div class="video-container" id="videoContainer"
+          style="position:relative; min-height:400px; background:#000; display:flex; align-items:center; justify-content:center;">
+          <!-- MJPEG Live Feed -->
+          <img id="liveVideoFeed" src="" alt="Live Feed" style="max-width:100%; max-height:100%; display:none;">
+
+          <div class="placeholder-video" id="cameraOfflineMsg" style="text-align:center; color:#666;">
+            <i class="fas fa-video-slash" style="font-size: 48px; margin-bottom: 10px;"></i>
+            <p>Camera Offline</p>
+          </div>
+        </div>
+
+        <!-- Static Image Canvas -->
+        <div id="image-container"
+          style="display:none; position:relative; width:100%; max-width:640px; margin:10px auto; background:#000;">
+          <canvas id="detectionCanvas" style="width:100%; display:block;"></canvas>
+          <div id="aiLoading" class="muted small-text"
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:none;">Processing AI
+            Pipeline...</div>
+        </div>
+
+        <div id="aiResults" class="list" style="margin-top:16px;">
+          <div class="muted">Awaiting analysis...</div>
+        </div>
+
+        <div id="alert-box">
+          <h2 class="error">🚨 HIGH RISK DETECTED</h2>
+          <p>Structural stability is compromised. Immediate action required.</p>
+          <div class="actions" style="justify-content: center;">
+            <button id="alertBtn" class="btn btn-danger btn-lg" style="padding:15px 30px; font-size:18px;">TRIGGER
+              HARDWARE ALERT</button>
+            <button id="stopBtn" class="btn btn-secondary btn-lg"
+              style="padding:15px 30px; font-size:18px; display:none;">STOP ALERT SYSTEM</button>
+          </div>
+          <div id="arduinoStatus" class="small-text muted message"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="activity-section">
+      <h2>System Logs</h2>
+      <div id="activityList" class="list"></div>
+    </section>
+
+    <section class="card" id="incidents-section">
+      <h2>Historical Trends</h2>
+      <canvas id="incidentsPie" width="400" height="200"></canvas>
+      <div id="eventsList" class="list" style="margin-top:10px;"></div>
+    </section>
+  </main>
+
+  <!-- Location Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalCloseBtn">×</button>
+      <h3>Worker Tracking</h3>
+      <div id="modalBody" class="modal-body">
+        <div id="workerInfo" class="small-text"></div>
+        <div id="map" style="height:300px; margin-top:8px; border-radius:8px;"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalRefreshBtn" class="btn">Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

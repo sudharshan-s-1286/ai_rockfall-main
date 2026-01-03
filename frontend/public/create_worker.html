@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Worker Account</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Create Worker Account</h1>
+    <a class="btn" href="/">Back</a>
+  </header>
+
+  <main class="container small">
+    <section class="card">
+      <div class="form-group">
+        <label for="workerIdInput">Worker Name (required)</label>
+        <input id="workerIdInput" type="text" placeholder="Enter worker name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="workerPasswordInput">Worker Password (min 6 characters, required)</label>
+        <input id="workerPasswordInput" type="password" placeholder="Enter password" minlength="6" required />
+      </div>
+
+      <div id="formMessage" class="message" role="alert"></div>
+
+      <div class="actions">
+        <button id="saveWorkerBtn" class="btn btn-yellow">Save</button>
+      </div>
+
+      <p class="muted small-text">
+        Note: Credentials are saved in the admin app database and will be used to sync with the Worker Application.
+      </p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
